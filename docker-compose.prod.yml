@@ -1,0 +1,32 @@
+services:
+  postgres:
+    ports: [] # Private internal network only in production
+  redis:
+    ports: [] # Private internal network only in production
+  analytics:
+    ports: [] # Internal service only
+  api:
+    environment:
+      NODE_ENV: production
+      COOKIE_SECURE: "true"
+      ENABLE_DEMO_SEED: "false"
+    restart: unless-stopped
+  worker:
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped
+  web:
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ps-nginx
+    depends_on:
+      - web
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docs/deployment/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    restart: unless-stopped

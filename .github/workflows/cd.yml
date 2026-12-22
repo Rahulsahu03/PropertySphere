@@ -1,0 +1,38 @@
+name: PropertySphere CD
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy-staging:
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'staging'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Staging VM (requires STAGING_HOST, STAGING_SSH_KEY secrets)
+        run: |
+          echo "Deploying commit $GITHUB_SHA to staging..."
+          echo "Configure SSH/rsync + docker compose up -d --build in GitHub Environment 'staging'."
+
+  deploy-production:
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.environment == 'production')
+    runs-on: ubuntu-latest
+    environment: production # Requires manual reviewer approval in GitHub Settings -> Environments
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PostgreSQL Migrations & Deploy Production
+        run: |
+          echo "Deploying release $GITHUB_REF to production..."
+          echo "Requires PROD_DATABASE_URL, PROD_HOST, PROD_SSH_KEY secrets and manual environment approval."

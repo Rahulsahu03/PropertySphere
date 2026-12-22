@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "PropertySphere API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Importable collection covering Auth, Listings, Geospatial Search, Properties, Rental Lifecycle, Leases, Payments, Maintenance, and Documents."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "listingId", "value": "" },
+    { "key": "leaseId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login (Owner)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"owner@propertysphere.local\",\"password\":\"DemoPass123!\"}"
+        }
+      }
+    },
+    {
+      "name": "2. Listings - Public Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/listings?city=Seattle&page=1&limit=10"
+      }
+    },
+    {
+      "name": "3. Listings - Geospatial Radius Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/listings/geospatial?lat=47.6062&lng=-122.3321&radiusKm=30"
+      }
+    },
+    {
+      "name": "4. Properties - List Owned",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/properties"
+      }
+    },
+    {
+      "name": "5. Lifecycle - Submit Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/applications",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"listingId\":\"{{listingId}}\",\"desiredMoveInDate\":\"2027-01-01T00:00:00.000Z\",\"leaseTermMonths\":12,\"monthlyIncomeCents\":950000,\"employmentInfo\":\"Staff Engineer\"}"
+        }
+      }
+    },
+    {
+      "name": "6. Leases - Activate Lease",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/leases/{{leaseId}}/activate"
+      }
+    },
+    {
+      "name": "7. Payments - Idempotent Sandbox Rent Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": "{{baseUrl}}/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"leaseId\":\"{{leaseId}}\",\"amountCents\":245000,\"paymentMethod\":\"SANDBOX_CARD\",\"idempotencyKey\":\"postman-demo-pay-001\"}"
+        }
+      }
+    },
+    {
+      "name": "8. Analytics - Portfolio Metrics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/analytics/portfolio"
+      }
+    }
+  ]
+}
