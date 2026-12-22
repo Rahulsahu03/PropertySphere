@@ -1,7 +1,9 @@
 import 'dotenv/config';
 import { Queue, Worker } from 'bullmq';
 import IORedis from 'ioredis';
-import { prisma, RentScheduleStatus } from '@propertysphere/database';
+import { PrismaClient, RentScheduleStatus } from '@prisma/client';
+
+const prisma = new PrismaClient();
 
 const REDIS_URL = process.env.REDIS_URL ?? 'redis://localhost:6379';
 const QUEUE_NAME = 'propertysphere-jobs';
