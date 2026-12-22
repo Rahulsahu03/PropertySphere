@@ -88,7 +88,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {process.env.NODE_ENV !== 'production' && (
+        {(process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_DEMO_LOGIN === 'true') && (
           <div className="border-t border-slate-200 pt-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
               Local Demo Quick Fill (Password: DemoPass123!)

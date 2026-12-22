@@ -19,6 +19,9 @@ async function main() {
     { email: 'tenant@propertysphere.local', fullName: 'Maya Patel', role: UserRole.ACTIVE_TENANT, phone: '+1-206-555-0105' },
     { email: 'facility@propertysphere.local', fullName: 'Carlos Mendez', role: UserRole.FACILITY_MANAGER, phone: '+1-206-555-0106' },
     { email: 'admin@propertysphere.local', fullName: 'Ava Lindqvist', role: UserRole.ADMIN, phone: '+1-206-555-0107' },
+    { email: 'demo.owner@propertysphere.local', fullName: 'Rahul Sahu (Demo Owner)', role: UserRole.OWNER, phone: '+1-206-555-0111' },
+    { email: 'demo.tenant@propertysphere.local', fullName: 'Priya Sharma (Demo Tenant)', role: UserRole.ACTIVE_TENANT, phone: '+1-206-555-0112' },
+    { email: 'demo.broker@propertysphere.local', fullName: 'Arjun Mehta (Demo Broker)', role: UserRole.BROKER, phone: '+1-206-555-0113' },
   ];
 
   const users: Record<string, { id: string; email: string }> = {};
