@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { Queue, Worker } from 'bullmq';
+import { Queue, Worker, type Job } from 'bullmq';
 import IORedis from 'ioredis';
 import { PrismaClient, RentScheduleStatus } from '@prisma/client';
 
@@ -41,7 +41,7 @@ export async function startWorker() {
 
   const worker = new Worker(
     QUEUE_NAME,
-    async (job) => {
+    async (job: Job) => {
       if (job.name === 'overdue-rent-sweep') {
         const res = await processOverdueRentSweep();
         console.log(JSON.stringify({ level: 'info', job: job.name, ...res }));
