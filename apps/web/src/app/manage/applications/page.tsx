@@ -4,6 +4,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useAuth, useToast } from '@/components/Providers';
 import { apiFetch, formatMoney } from '@/lib/api';
 
@@ -20,6 +21,14 @@ interface AppItem {
 }
 
 export default function ManageApplicationsPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'BROKER', 'PROSPECTIVE_TENANT', 'ACTIVE_TENANT', 'ADMIN']}>
+      <ManageApplicationsContent />
+    </RoleGuard>
+  );
+}
+
+function ManageApplicationsContent() {
   const { user } = useAuth();
   const { notify } = useToast();
   const qc = useQueryClient();

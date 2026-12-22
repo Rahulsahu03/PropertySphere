@@ -39,9 +39,7 @@ const PUBLIC_NAV: NavItem[] = [
 
 function getRoleNav(role?: string): NavItem[] {
   if (!role) return [];
-  const common: NavItem[] = [
-    { label: 'Inquiries', href: '/manage/inquiries', icon: MessageSquare },
-    { label: 'Site Visits', href: '/manage/visits', icon: Calendar },
+  const docsAndSettings: NavItem[] = [
     { label: 'Documents', href: '/documents', icon: FileText },
     { label: 'Settings', href: '/settings', icon: Settings },
   ];
@@ -51,22 +49,26 @@ function getRoleNav(role?: string): NavItem[] {
       { label: 'Owner Dashboard', href: '/dashboard/owner', icon: LayoutDashboard },
       { label: 'Properties & Units', href: '/manage/properties', icon: Building2 },
       { label: 'Listings', href: '/manage/listings', icon: FileCheck2 },
+      { label: 'Inquiries', href: '/manage/inquiries', icon: MessageSquare },
+      { label: 'Site Visits', href: '/manage/visits', icon: Calendar },
       { label: 'Applications', href: '/manage/applications', icon: FileCheck2 },
       { label: 'Leases', href: '/leases', icon: FileText },
       { label: 'Rent & Payments', href: '/payments', icon: CreditCard },
       { label: 'Deposits', href: '/deposits', icon: ShieldCheck },
       { label: 'Maintenance', href: '/maintenance', icon: Wrench },
       { label: 'Analytics', href: '/analytics', icon: BarChart3 },
-      ...common,
+      ...docsAndSettings,
     ];
   }
   if (role === 'BROKER') {
     return [
       { label: 'Broker CRM', href: '/dashboard/broker', icon: LayoutDashboard },
       { label: 'Listings', href: '/manage/listings', icon: FileCheck2 },
+      { label: 'Inquiries', href: '/manage/inquiries', icon: MessageSquare },
+      { label: 'Site Visits', href: '/manage/visits', icon: Calendar },
       { label: 'Applications', href: '/manage/applications', icon: FileCheck2 },
       { label: 'Analytics', href: '/analytics', icon: BarChart3 },
-      ...common,
+      ...docsAndSettings,
     ];
   }
   if (role === 'FACILITY_MANAGER') {
@@ -74,7 +76,26 @@ function getRoleNav(role?: string): NavItem[] {
       { label: 'Facility Dashboard', href: '/dashboard/facility', icon: LayoutDashboard },
       { label: 'Maintenance Tickets', href: '/maintenance', icon: Wrench },
       { label: 'Analytics', href: '/analytics', icon: BarChart3 },
-      ...common,
+      ...docsAndSettings,
+    ];
+  }
+  if (role === 'PROSPECTIVE_TENANT') {
+    return [
+      { label: 'Tenant Portal', href: '/dashboard/tenant', icon: LayoutDashboard },
+      { label: 'Inquiries', href: '/manage/inquiries', icon: MessageSquare },
+      { label: 'Site Visits', href: '/manage/visits', icon: Calendar },
+      { label: 'Applications', href: '/manage/applications', icon: FileCheck2 },
+      ...docsAndSettings,
+    ];
+  }
+  if (role === 'ACTIVE_TENANT') {
+    return [
+      { label: 'Tenant Portal', href: '/dashboard/tenant', icon: LayoutDashboard },
+      { label: 'My Leases', href: '/leases', icon: FileText },
+      { label: 'Rent & Payments', href: '/payments', icon: CreditCard },
+      { label: 'Deposits', href: '/deposits', icon: ShieldCheck },
+      { label: 'Maintenance', href: '/maintenance', icon: Wrench },
+      ...docsAndSettings,
     ];
   }
   if (role === 'ADMIN') {
@@ -82,25 +103,18 @@ function getRoleNav(role?: string): NavItem[] {
       { label: 'Admin Dashboard', href: '/dashboard/admin', icon: Shield },
       { label: 'Properties & Units', href: '/manage/properties', icon: Building2 },
       { label: 'Listings', href: '/manage/listings', icon: FileCheck2 },
+      { label: 'Inquiries', href: '/manage/inquiries', icon: MessageSquare },
+      { label: 'Site Visits', href: '/manage/visits', icon: Calendar },
       { label: 'Applications', href: '/manage/applications', icon: FileCheck2 },
       { label: 'Leases', href: '/leases', icon: FileText },
       { label: 'Rent & Payments', href: '/payments', icon: CreditCard },
       { label: 'Deposits', href: '/deposits', icon: ShieldCheck },
       { label: 'Maintenance', href: '/maintenance', icon: Wrench },
       { label: 'Analytics', href: '/analytics', icon: BarChart3 },
-      ...common,
+      ...docsAndSettings,
     ];
   }
-  // PROSPECTIVE_TENANT or ACTIVE_TENANT
-  return [
-    { label: 'Tenant Portal', href: '/dashboard/tenant', icon: LayoutDashboard },
-    { label: 'Applications', href: '/manage/applications', icon: FileCheck2 },
-    { label: 'My Leases', href: '/leases', icon: FileText },
-    { label: 'Rent & Payments', href: '/payments', icon: CreditCard },
-    { label: 'Deposits', href: '/deposits', icon: ShieldCheck },
-    { label: 'Maintenance', href: '/maintenance', icon: Wrench },
-    ...common,
-  ];
+  return [];
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {

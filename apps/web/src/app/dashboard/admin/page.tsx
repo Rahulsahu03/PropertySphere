@@ -3,6 +3,7 @@
 import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { KpiCard, LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useToast } from '@/components/Providers';
 import { apiFetch } from '@/lib/api';
 
@@ -24,6 +25,14 @@ interface AuditItem {
 }
 
 export default function AdminDashboardPage() {
+  return (
+    <RoleGuard allowedRoles={['ADMIN']}>
+      <AdminDashboardContent />
+    </RoleGuard>
+  );
+}
+
+function AdminDashboardContent() {
   const qc = useQueryClient();
   const { notify } = useToast();
 

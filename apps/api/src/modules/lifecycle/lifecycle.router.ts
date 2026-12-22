@@ -29,6 +29,8 @@ lifecycleRouter.get('/inquiries', async (req, res, next) => {
       where.listing = { unit: { property: { owners: { some: { ownerId: req.user!.id } } } } };
     } else if (role === UserRole.BROKER) {
       where.listing = { unit: { property: { brokerAssignments: { some: { brokerId: req.user!.id, isActive: true } } } } };
+    } else if (role !== UserRole.ADMIN) {
+      throw new AppError(403, 'FORBIDDEN_ROLE', 'Not authorized to view inquiries.');
     }
 
     const items = await prisma.inquiry.findMany({
@@ -104,6 +106,8 @@ lifecycleRouter.get('/visits', async (req, res, next) => {
       where.listing = { unit: { property: { owners: { some: { ownerId: req.user!.id } } } } };
     } else if (role === UserRole.BROKER) {
       where.listing = { unit: { property: { brokerAssignments: { some: { brokerId: req.user!.id, isActive: true } } } } };
+    } else if (role !== UserRole.ADMIN) {
+      throw new AppError(403, 'FORBIDDEN_ROLE', 'Not authorized to view site visits.');
     }
 
     const items = await prisma.visit.findMany({
@@ -169,6 +173,8 @@ lifecycleRouter.get('/applications', async (req, res, next) => {
       where.listing = { unit: { property: { owners: { some: { ownerId: req.user!.id } } } } };
     } else if (role === UserRole.BROKER) {
       where.listing = { unit: { property: { brokerAssignments: { some: { brokerId: req.user!.id, isActive: true } } } } };
+    } else if (role !== UserRole.ADMIN) {
+      throw new AppError(403, 'FORBIDDEN_ROLE', 'Not authorized to view applications.');
     }
 
     const items = await prisma.application.findMany({

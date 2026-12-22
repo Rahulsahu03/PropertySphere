@@ -3,11 +3,20 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useToast } from '@/components/Providers';
 import { apiFetch, formatMoney } from '@/lib/api';
 import type { ListingItem } from '@/components/PropertyCard';
 
 export default function ManageListingsPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'BROKER', 'ADMIN']}>
+      <ManageListingsContent />
+    </RoleGuard>
+  );
+}
+
+function ManageListingsContent() {
   const qc = useQueryClient();
   const { notify } = useToast();
   const [unitId, setUnitId] = useState('');

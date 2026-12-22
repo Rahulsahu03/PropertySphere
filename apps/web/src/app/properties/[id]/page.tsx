@@ -161,7 +161,8 @@ export default function ListingDetailsPage() {
         </div>
 
         {/* Action Sidebar */}
-        <div className="space-y-4">
+        {(!user || user.role === 'PROSPECTIVE_TENANT' || user.role === 'ACTIVE_TENANT' || user.role === 'ADMIN') ? (
+          <div className="space-y-4">
           <form onSubmit={handleInquiry} className="card space-y-3">
             <h2 className="font-bold text-navy-800">Send Inquiry</h2>
             <textarea
@@ -214,6 +215,14 @@ export default function ListingDetailsPage() {
             <button type="submit" className="btn-primary w-full">Apply Now</button>
           </form>
         </div>
+        ) : (
+          <div className="card h-fit space-y-2">
+            <h2 className="font-bold text-navy-800">Listing Preview ({user.role})</h2>
+            <p className="text-sm text-slate-600">
+              Inquiries, site visit requests, and rental applications are available for Prospective Tenant accounts.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

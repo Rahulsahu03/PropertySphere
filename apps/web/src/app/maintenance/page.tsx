@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useAuth, useToast } from '@/components/Providers';
 import { apiFetch } from '@/lib/api';
 
@@ -17,6 +18,14 @@ interface Ticket {
 }
 
 export default function MaintenancePage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'ACTIVE_TENANT', 'FACILITY_MANAGER', 'ADMIN']}>
+      <MaintenanceContent />
+    </RoleGuard>
+  );
+}
+
+function MaintenanceContent() {
   const { user } = useAuth();
   const { notify } = useToast();
   const qc = useQueryClient();

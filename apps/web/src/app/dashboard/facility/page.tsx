@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { KpiCard, LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { apiFetch } from '@/lib/api';
 
 interface Ticket {
@@ -16,6 +17,14 @@ interface Ticket {
 }
 
 export default function FacilityDashboardPage() {
+  return (
+    <RoleGuard allowedRoles={['FACILITY_MANAGER', 'ADMIN']}>
+      <FacilityDashboardContent />
+    </RoleGuard>
+  );
+}
+
+function FacilityDashboardContent() {
   const { data: tickets, isLoading } = useQuery({
     queryKey: ['facility-tickets'],
     queryFn: () => apiFetch<Ticket[]>('/maintenance'),

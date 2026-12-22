@@ -3,6 +3,7 @@
 import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useAuth, useToast } from '@/components/Providers';
 import { apiFetch } from '@/lib/api';
 
@@ -16,6 +17,14 @@ interface VisitItem {
 }
 
 export default function ManageVisitsPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'BROKER', 'PROSPECTIVE_TENANT', 'ACTIVE_TENANT', 'ADMIN']}>
+      <ManageVisitsContent />
+    </RoleGuard>
+  );
+}
+
+function ManageVisitsContent() {
   const { user } = useAuth();
   const { notify } = useToast();
   const qc = useQueryClient();

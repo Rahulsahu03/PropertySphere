@@ -4,9 +4,18 @@ import React from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { KpiCard, LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { apiFetch } from '@/lib/api';
 
 export default function BrokerDashboardPage() {
+  return (
+    <RoleGuard allowedRoles={['BROKER', 'ADMIN']}>
+      <BrokerDashboardContent />
+    </RoleGuard>
+  );
+}
+
+function BrokerDashboardContent() {
   const { data: inquiries, isLoading: l1 } = useQuery({
     queryKey: ['broker-inquiries'],
     queryFn: () => apiFetch<Array<{ id: string; message: string; status: string; listing: { title: string } }>>('/inquiries'),

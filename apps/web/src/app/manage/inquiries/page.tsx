@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useAuth, useToast } from '@/components/Providers';
 import { apiFetch } from '@/lib/api';
 
@@ -16,6 +17,14 @@ interface InquiryItem {
 }
 
 export default function ManageInquiriesPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'BROKER', 'PROSPECTIVE_TENANT', 'ACTIVE_TENANT', 'ADMIN']}>
+      <ManageInquiriesContent />
+    </RoleGuard>
+  );
+}
+
+function ManageInquiriesContent() {
   const { user } = useAuth();
   const { notify } = useToast();
   const qc = useQueryClient();

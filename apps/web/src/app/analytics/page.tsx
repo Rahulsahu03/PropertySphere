@@ -3,6 +3,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { KpiCard, LoadingState, ErrorState } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { apiFetch, formatMoney } from '@/lib/api';
 
 interface AnalyticsData {
@@ -20,6 +21,14 @@ interface AnalyticsData {
 }
 
 export default function AnalyticsPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'BROKER', 'FACILITY_MANAGER', 'ADMIN']}>
+      <AnalyticsContent />
+    </RoleGuard>
+  );
+}
+
+function AnalyticsContent() {
   const { data, isLoading, error } = useQuery({
     queryKey: ['portfolio-analytics'],
     queryFn: () => apiFetch<AnalyticsData>('/analytics/portfolio'),

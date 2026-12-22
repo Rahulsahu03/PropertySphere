@@ -3,6 +3,7 @@
 import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useAuth, useToast } from '@/components/Providers';
 import { apiFetch, formatMoney } from '@/lib/api';
 
@@ -26,6 +27,14 @@ interface PaymentItem {
 }
 
 export default function PaymentsPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'ACTIVE_TENANT', 'ADMIN']}>
+      <PaymentsContent />
+    </RoleGuard>
+  );
+}
+
+function PaymentsContent() {
   const { user } = useAuth();
   const { notify } = useToast();
   const qc = useQueryClient();

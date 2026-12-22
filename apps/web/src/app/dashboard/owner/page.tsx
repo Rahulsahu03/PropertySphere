@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { KpiCard, LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { apiFetch, formatMoney } from '@/lib/api';
 
 interface PortfolioAnalytics {
@@ -26,6 +27,14 @@ interface PropertySummary {
 }
 
 export default function OwnerDashboardPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'ADMIN']}>
+      <OwnerDashboardContent />
+    </RoleGuard>
+  );
+}
+
+function OwnerDashboardContent() {
   const { data: analytics, isLoading: loadingAnalytics } = useQuery({
     queryKey: ['owner-analytics'],
     queryFn: () => apiFetch<PortfolioAnalytics>('/analytics/portfolio'),

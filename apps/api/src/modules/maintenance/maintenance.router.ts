@@ -21,7 +21,7 @@ maintenanceRouter.get('/', async (req, res, next) => {
   try {
     const role = req.user!.role;
     const where: Record<string, unknown> = {};
-    if (role === UserRole.ACTIVE_TENANT || role === UserRole.PROSPECTIVE_TENANT) {
+    if (role === UserRole.ACTIVE_TENANT) {
       where.reportedById = req.user!.id;
     } else if (role === UserRole.OWNER) {
       where.property = { owners: { some: { ownerId: req.user!.id } } };
@@ -30,6 +30,8 @@ maintenanceRouter.get('/', async (req, res, next) => {
         { assignedToId: req.user!.id },
         { property: { facilityAssignments: { some: { facilityManagerId: req.user!.id, isActive: true } } } },
       ];
+    } else if (role !== UserRole.ADMIN) {
+      throw new AppError(403, 'FORBIDDEN_ROLE', 'Not authorized to access maintenance tickets.');
     }
 
     const tickets = await prisma.maintenanceTicket.findMany({

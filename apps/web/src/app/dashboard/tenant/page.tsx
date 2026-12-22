@@ -4,9 +4,18 @@ import React from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { KpiCard, LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { apiFetch, formatMoney } from '@/lib/api';
 
 export default function TenantDashboardPage() {
+  return (
+    <RoleGuard allowedRoles={['PROSPECTIVE_TENANT', 'ACTIVE_TENANT', 'ADMIN']}>
+      <TenantDashboardContent />
+    </RoleGuard>
+  );
+}
+
+function TenantDashboardContent() {
   const { data: leases, isLoading: l1 } = useQuery({
     queryKey: ['tenant-leases'],
     queryFn: () => apiFetch<Array<{ id: string; status: string; monthlyRentCents: number; unit: { unitNumber: string; property: { title: string } } }>>('/leases'),

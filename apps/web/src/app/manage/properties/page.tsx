@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LoadingState, StatusBadge } from '@/components/UiStates';
+import { RoleGuard } from '@/components/RoleGuard';
 import { useToast } from '@/components/Providers';
 import { apiFetch, formatMoney } from '@/lib/api';
 
@@ -16,6 +17,14 @@ interface PropertyItem {
 }
 
 export default function ManagePropertiesPage() {
+  return (
+    <RoleGuard allowedRoles={['OWNER', 'ADMIN']}>
+      <ManagePropertiesContent />
+    </RoleGuard>
+  );
+}
+
+function ManagePropertiesContent() {
   const qc = useQueryClient();
   const { notify } = useToast();
   const [title, setTitle] = useState('');
