@@ -5,7 +5,7 @@ import { PrismaClient, RentScheduleStatus } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-const REDIS_URL = process.env.REDIS_URL ?? 'redis://localhost:6379';
+const REDIS_URL = process.env.REDIS_URL;
 const QUEUE_NAME = 'propertysphere-jobs';
 
 export async function processOverdueRentSweep() {
@@ -21,6 +21,30 @@ export async function processOverdueRentSweep() {
 }
 
 export async function startWorker() {
+  if (!REDIS_URL) {
+    console.warn(
+      JSON.stringify({
+        level: 'warn',
+        message: 'REDIS_URL not configured; running in-process PostgreSQL overdue-rent sweep fallback.',
+      })
+    );
+    await processOverdueRentSweep();
+    const timer = setInterval(() => {
+      void processOverdueRentSweep().catch((err) => {
+        console.error(JSON.stringify({ level: 'error', event: 'sweep_failed', error: String(err) }));
+      });
+    }, 60 * 60 * 1000);
+
+    const shutdownFallback = async () => {
+      clearInterval(timer);
+      await prisma.$disconnect();
+      process.exit(0);
+    };
+    process.on('SIGTERM', () => void shutdownFallback());
+    process.on('SIGINT', () => void shutdownFallback());
+    return;
+  }
+
   const connection = new IORedis(REDIS_URL, { maxRetriesPerRequest: null });
   const queue = new Queue(QUEUE_NAME, {
     connection,

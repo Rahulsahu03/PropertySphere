@@ -1,6 +1,6 @@
 -- Assessment 03 & 07 Critical Constraint:
 -- Prevent overlapping ACTIVE leases for the same unit at the PostgreSQL database level
--- using a GiST exclusion constraint on (unit_id, tstzrange(start_date, end_date, '[]')).
+-- using a GiST exclusion constraint on (unit_id, tsrange(start_date, end_date, '[]')).
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
@@ -12,7 +12,7 @@ ALTER TABLE "leases"
   ADD CONSTRAINT "leases_no_overlapping_active_unit"
   EXCLUDE USING gist (
     "unit_id" WITH =,
-    tstzrange("start_date"::timestamptz, "end_date"::timestamptz, '[]') WITH &&
+    tsrange("start_date", "end_date", '[]') WITH &&
   )
   WHERE ("status" = 'ACTIVE');
 
