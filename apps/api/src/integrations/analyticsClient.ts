@@ -33,7 +33,10 @@ async function fetchWithRetry(url: string, init: RequestInit, retries = 1): Prom
 
 export async function callAnalyticsService<T>(path: string, body: unknown): Promise<{ ok: boolean; data?: T; fallback?: boolean }> {
   try {
-    const res = await fetchWithRetry(`${env.analyticsServiceUrl}${path}`, {
+    const baseUrl = process.env.ANALYTICS_SERVICE_URL ?? env.analyticsServiceUrl;
+    const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+    const targetUrl = new URL(path.replace(/^\//, ''), normalizedBase).toString();
+    const res = await fetchWithRetry(targetUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
