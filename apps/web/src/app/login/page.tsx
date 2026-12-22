@@ -28,6 +28,9 @@ const DEMO_ACCOUNTS = [
   { label: 'Tenant', email: 'tenant@propertysphere.local' },
   { label: 'Facility', email: 'facility@propertysphere.local' },
   { label: 'Admin', email: 'admin@propertysphere.local' },
+  { label: 'Demo Owner', email: 'demo.owner@propertysphere.local' },
+  { label: 'Demo Tenant', email: 'demo.tenant@propertysphere.local' },
+  { label: 'Demo Broker', email: 'demo.broker@propertysphere.local' },
 ];
 
 export default function LoginPage() {
@@ -88,10 +91,10 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {(process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_DEMO_LOGIN === 'true') && (
+        {process.env.NEXT_PUBLIC_HIDE_DEMO_LOGIN !== 'true' && (
           <div className="border-t border-slate-200 pt-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-              Local Demo Quick Fill (Password: DemoPass123!)
+              Demo Quick Fill (Password: DemoPass123!)
             </p>
             <div className="grid grid-cols-3 gap-2">
               {DEMO_ACCOUNTS.map((acc) => (
